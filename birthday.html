@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight For Nishiluuuu 🌌</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:radial-gradient(ellipse at bottom,#0d1b2a 0%,#000000 100%);
+font-family:Segoe UI,sans-serif;
+color:white;
+text-align:center;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+.centerText{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:10;
+font-size:2em;
+opacity:0;
+animation:fadeIn 2s forwards;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:1em;
+background:white;
+color:#0d1b2a;
+margin-top:20px;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+.nameGlow{
+font-size:3em;
+text-shadow:0 0 20px white,0 0 40px #87cefa;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px #87cefa;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b77f6.mp3?filename=ambient-piano-110624.mp3" type="audio/mp3">
+</audio>
+
+<div id="phase1" class="centerText" style="opacity:1;">
+11:59 PM... 🌙<br>
+The universe is waiting.<br>
+<button onclick="startCountdown()">Touch the Moon</button>
+</div>
+
+<script>
+const starCanvas=document.getElementById("stars");
+const starCtx=starCanvas.getContext("2d");
+starCanvas.width=window.innerWidth;
+starCanvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<250;i++){
+stars.push({
+x:Math.random()*starCanvas.width,
+y:Math.random()*starCanvas.height,
+r:Math.random()*2,
+v:Math.random()*0.3
+});
+}
+
+function drawStars(){
+starCtx.clearRect(0,0,starCanvas.width,starCanvas.height);
+starCtx.fillStyle="white";
+stars.forEach(s=>{
+starCtx.beginPath();
+starCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
+starCtx.fill();
+s.y+=s.v;
+if(s.y>starCanvas.height){s.y=0;s.x=Math.random()*starCanvas.width;}
+});
+}
+setInterval(drawStars,30);
+
+function startCountdown(){
+document.getElementById("phase1").innerHTML="12:00 AM... 🌌";
+setTimeout(phase2,2000);
+}
+
+function phase2(){
+document.getElementById("phase1").innerHTML=
+"🚀 NASA ALERT<br>New celestial object detected...<br>Target Locked:<br><span class='nameGlow'>Nishiluuuu</span>";
+setTimeout(phase3,4000);
+}
+
+let memoryCount=0;
+const memories=[
+"Thank you for being my safe space 💙",
+"Chaos partner forever 💫",
+"You deserve the whole universe ✨",
+"Best roommate ever 🏆",
+"Tonight the stars shine for YOU 🌠"
+];
+
+function phase3(){
+document.getElementById("phase1").innerHTML=
+"Click the stars to unlock memories 🌟";
+starCanvas.addEventListener("click",showMemory);
+}
+
+function showMemory(){
+if(memoryCount<memories.length){
+alert(memories[memoryCount]);
+memoryCount++;
+}
+if(memoryCount===memories.length){
+phase4();
+}
+}
+
+const fwCanvas=document.getElementById("fireworks");
+const fwCtx=fwCanvas.getContext("2d");
+fwCanvas.width=window.innerWidth;
+fwCanvas.height=window.innerHeight;
+let particles=[];
+
+function createFirework(x,y){
+for(let i=0;i<80;i++){
+particles.push({
+x:x,
+y:y,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*5,
+life:100
+});
+}
+}
+
+function drawFireworks(){
+fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);
+particles.forEach((p,index)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.life--;
+fwCtx.beginPath();
+fwCtx.arc(p.x,p.y,2,0,Math.PI*2);
+fwCtx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+fwCtx.fill();
+if(p.life<=0)particles.splice(index,1);
+});
+}
+setInterval(drawFireworks,30);
+
+function phase4(){
+document.getElementById("phase1").innerHTML=
+"<span class='nameGlow'>🎆 Happy Birthday Nishiluuuu 🎆</span><br>The universe is lucky to have you 🌌💙";
+setInterval(()=>{
+createFirework(Math.random()*fwCanvas.width,Math.random()*fwCanvas.height/2);
+},800);
+}
+</script>
+</body>
+</html>
